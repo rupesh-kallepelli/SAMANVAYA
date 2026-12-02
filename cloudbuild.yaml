@@ -1,0 +1,8 @@
+# Builds the single Cloud Run image (Dockerfile.cloudrun) in Cloud Build and pushes it to Artifact Registry.
+#   gcloud builds submit --config cloudbuild.yaml --substitutions=_IMAGE=REGION-docker.pkg.dev/PROJECT/samanvaya/app
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "Dockerfile.cloudrun", "-t", "${_IMAGE}", "."]
+images: ["${_IMAGE}"]
+options:
+  logging: CLOUD_LOGGING_ONLY

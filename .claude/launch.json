@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile", "-Command",
+        "$k = [Environment]::GetEnvironmentVariable('GEMINI_API_KEY','User'); if ($k -and -not $env:GEMINI_API_KEY) { $env:GEMINI_API_KEY = $k }; & backend/.venv/Scripts/python.exe -m uvicorn app.main:app --app-dir backend --port 8000"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}
