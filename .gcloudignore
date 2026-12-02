@@ -1,0 +1,13 @@
+# Files not uploaded to Cloud Build
+.gcloudignore
+.env
+**/node_modules/
+**/.venv/
+**/__pycache__/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+backend/samanvaya.db*
+backend/uploads/
+backend/.pytest_cache/
+scripts/voice_test/clips/

@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@theme {
+  --color-ivory: #faf8f2;
+  --color-sand: #eee8dc;
+  --color-sand-dark: #ddd4c3;
+  --color-forest: #315c49;
+  --color-forest-dark: #24463a;
+  --color-forest-light: #4a7a63;
+  --color-sage: #dce8d9;
+  --color-sage-dark: #c3d6bf;
+  --color-terracotta: #c97858;
+  --color-terracotta-dark: #a95d40;
+  --color-terracotta-light: #f3dfd5;
+  --color-charcoal: #303630;
+  --color-muted: #646b63;
+  --color-line: #e2dccf;
+  --color-ok: #3f7d4f;
+  --color-warn: #b7791f;
+  --color-danger: #b4483a;
+  --color-info: #3c6e8f;
+
+  --font-sans: 'Source Sans 3', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Bengali', 'Noto Sans Gujarati',
+    'Noto Sans Gurmukhi', 'Noto Sans Oriya', 'Noto Sans Tamil', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Ol Chiki',
+    'Noto Sans Meetei Mayek', 'Noto Naskh Arabic', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgb(48 54 48 / 0.06), 0 2px 8px rgb(48 54 48 / 0.04);
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100vh;
+    background: var(--color-ivory);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    color: var(--color-charcoal);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-sage);
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  border-radius: 12px;
+  background: var(--color-sand);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+}
+
+.prose-chat p + p {
+  margin-top: 0.6rem;
+}
+.prose-chat strong {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
