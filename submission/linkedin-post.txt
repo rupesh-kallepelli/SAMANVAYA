@@ -1,0 +1,21 @@
+One flooded street in an Indian city can need three departments: electrical to make a sparking pole safe, drainage to clear the drain, roads to fix the surface. Today each works alone, and residents repeat the same complaint to every office.
+
+So I built SAMANVAYA (Sanskrit for "coordination"): report a civic problem once, in your own language, and every team that must act is coordinated.
+
+What the working prototype does:
+🗣️ A real two-way voice call with Gemini Live, in any of 23 Indian languages. You can interrupt it like a person, it uses your phone's location for "right here", and it files nothing until you say yes.
+🧩 One message, many teams: "the signal is dead, a manhole is open and stray dogs are attacking" becomes work for Water & Sewerage and Public Health, plus a request forwarded to the Traffic Police.
+🏙️ 29 municipal issue types across 9 departments, with duplicate detection so many reports of one flooded junction become one record.
+👷 Field staff ask "What do I have to do today?" and hear their own jobs. Closing a job needs photo proof and someone else's approval.
+🛡️ Gemini acts only through 15 controlled tools: validated, role-checked, confirmed by a person and logged. Approvals and payments stay with people.
+
+Built with FastAPI, React and Google Gemini (3.8 Flash and Gemini Live), running on Google Cloud Run with Cloud SQL and Vertex AI.
+
+The city of "Navapur" and all its people are fictional, so anyone can try it with one-click demo accounts.
+
+▶️ Try it: https://samanvaya-348635731675.asia-south1.run.app
+💻 Code and demo video: https://github.com/rupesh-kallepelli/SAMANVAYA
+
+I'd love feedback, especially from anyone who works with a city corporation or civic tech.
+
+#GoogleGemini #GoogleCloud #CivicTech #SmartCities #GenerativeAI #India #BuildWithGemini
