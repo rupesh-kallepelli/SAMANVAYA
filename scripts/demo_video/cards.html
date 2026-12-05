@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SAMANVAYA cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --ivory:#FAF8F2; --forest:#315C49; --forest-dark:#24453A; --terracotta:#C97858; --sage:#DCE8D9; --charcoal:#303630; --sand:#EEE8DC; --muted:#6B716B; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--ivory); color: var(--charcoal);
+    font-family: 'Source Sans 3', system-ui, sans-serif; }
+  .card { display: none; width: 1280px; height: 720px; padding: 72px 96px; position: relative; }
+  .card.on { display: flex; }
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .8s ease forwards; }
+  .d1 { animation-delay: .25s } .d2 { animation-delay: .6s } .d3 { animation-delay: 1s } .d4 { animation-delay: 1.5s } .d5 { animation-delay: 2s }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .serif { font-family: 'Source Serif 4', Georgia, serif; }
+  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(90deg, var(--forest) 0 70%, var(--terracotta) 70% 100%); }
+
+  /* title */
+  #title { flex-direction: column; justify-content: center; }
+  #title .brand { display: flex; align-items: center; gap: 24px; }
+  #title img { width: 104px; height: 104px; }
+  #title h1 { font-size: 84px; letter-spacing: .02em; color: var(--forest); font-weight: 700; }
+  #title .deva { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 30px; color: var(--terracotta); margin-top: -6px; }
+  #title .tag { font-size: 46px; margin-top: 44px; line-height: 1.15; }
+  #title .sub { font-size: 24px; color: var(--muted); margin-top: 22px; }
+  #title .note { position: absolute; right: 96px; bottom: 48px; font-size: 16px; color: var(--muted); }
+
+  /* how it works */
+  #arch { flex-direction: column; }
+  #arch h2 { font-size: 44px; color: var(--forest); }
+  #arch .lead { font-size: 22px; color: var(--muted); margin-top: 8px; }
+  .gate { display: flex; gap: 0; margin-top: 40px; }
+  .gate div { flex: 1; background: var(--sage); padding: 18px 12px 18px 34px; font-size: 21px; font-weight: 600; text-align: center;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%); margin-right: -10px; }
+  .gate div:first-child { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); padding-left: 18px; }
+  .gate div.ai { background: var(--forest); color: var(--ivory); }
+  .gate div.ok { background: var(--terracotta); color: white; }
+  .cloud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; }
+  .cloud div { border: 2px solid var(--forest); border-radius: 14px; padding: 20px; background: white; }
+  .cloud b { display: block; font-size: 22px; color: var(--forest); }
+  .cloud span { display: block; font-size: 17px; color: var(--muted); margin-top: 6px; line-height: 1.3; }
+  .human { margin-top: 34px; font-size: 22px; padding: 16px 22px; background: var(--sand); border-radius: 12px; border-left: 6px solid var(--terracotta); }
+
+  /* end */
+  #end { flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  #end img { width: 96px; height: 96px; }
+  #end h1 { font-size: 72px; color: var(--forest); margin-top: 18px; }
+  #end .tag { font-size: 36px; margin-top: 10px; }
+  #end .links { margin-top: 44px; font-size: 24px; line-height: 1.7; }
+  #end .links b { color: var(--forest); }
+  #end .small { margin-top: 30px; font-size: 18px; color: var(--muted); }
+</style>
+</head>
+<body>
+<section class="card" id="title">
+  <div class="brand rise d1"><img src="logo.svg" alt=""><div><h1 class="serif">SAMANVAYA</h1><div class="deva">समन्वय · coordination</div></div></div>
+  <div class="tag serif rise d2">One City.<br>One Connected Intelligence.</div>
+  <div class="sub rise d3">Report a civic problem once, in your own language. Every team that must act is coordinated.</div>
+  <div class="note rise d4">Working prototype · built with Google Gemini · fictional demo city "Navapur"</div>
+  <div class="band"></div>
+</section>
+
+<section class="card" id="arch">
+  <h2 class="serif rise d1">Gemini acts only through 15 controlled tools</h2>
+  <div class="lead rise d1">Every tool call passes the same gate before anything changes</div>
+  <div class="gate rise d2">
+    <div class="ai">Gemini asks</div><div>Validate input</div><div>Role permission</div><div>Person says yes</div><div>Savepoint</div><div class="ok">Audit log</div>
+  </div>
+  <div class="cloud rise d3">
+    <div><b>Cloud Run</b><span>Web app, API and live voice in one service, Mumbai</span></div>
+    <div><b>Gemini on Vertex AI</b><span>3.8 Flash for chat<br>3.8 Live for voice</span></div>
+    <div><b>Cloud SQL</b><span>PostgreSQL 16<br>31 tables</span></div>
+    <div><b>Cloud Storage</b><span>Photo evidence, private bucket</span></div>
+  </div>
+  <div class="human rise d4">Approvals, payments and closures stay with people. The assistant never claims a report is filed unless the database confirms it.</div>
+  <div class="band"></div>
+</section>
+
+<section class="card" id="end">
+  <img class="rise d1" src="logo.svg" alt="">
+  <h1 class="serif rise d1">SAMANVAYA</h1>
+  <div class="tag serif rise d2">One City. One Connected Intelligence.</div>
+  <div class="links rise d3">Try it: <b>samanvaya-348635731675.asia-south1.run.app</b><br>Code: <b>github.com/rupesh-kallepelli/SAMANVAYA</b></div>
+  <div class="small rise d4">One-click demo accounts · 23 Indian languages · 29 issue types · 9 departments</div>
+  <div class="band"></div>
+</section>
+<script>
+  const show = () => { document.querySelectorAll('.card').forEach(c => c.classList.toggle('on', '#' + c.id === (location.hash || '#title'))); };
+  addEventListener('hashchange', () => { document.querySelectorAll('.rise').forEach(e => { e.style.animation = 'none'; e.offsetHeight; e.style.animation = ''; }); show(); });
+  show();
+</script>
+</body>
+</html>
