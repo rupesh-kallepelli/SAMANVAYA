@@ -1,0 +1,10 @@
+# Keep line endings consistent across Windows, macOS and Linux checkouts.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pptx binary
+*.mp4 binary
+*.wav binary
